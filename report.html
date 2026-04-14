@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Layout Basic</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===============================
+COLOR PALETTE (SAMA HOMEPAGE)
+=============================== */
+
+:root{
+--mint:#B6FFFA;
+--sky:#98E4FF;
+--blue:#80B3FF;
+--indigo:#687EFF;
+}
+
+/* RESET */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'DM Sans',sans-serif;
+}
+
+.layout{
+display:grid;
+gap:30px;
+}
+
+/* MENU BAR */
+
+.menu-bar{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:12px 28px;
+
+background-image:
+linear-gradient(
+135deg,
+rgba(104,126,255,0.55),
+rgba(128,179,255,0.45),
+rgba(182,255,250,0.35)
+),
+url("https://i.pinimg.com/736x/50/7a/e8/507ae8d7968101f57b3af2fedc76e265.jpg");
+
+background-size:cover;
+background-position:center;
+
+backdrop-filter:blur(12px);
+border-radius:18px;
+
+box-shadow:0 8px 30px rgba(104,126,255,0.35);
+
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+
+width:75%;
+max-width:1200px;
+z-index:10;
+}
+
+.menu-btn{
+text-decoration:none;
+font-weight:600;
+color:white;
+padding:8px 14px;
+border-radius:12px;
+transition:.25s;
+}
+
+.menu-btn:hover{
+color:var(--mint);
+background:rgba(255,255,255,0.15);
+}
+
+
+/* HEADER */
+
+.header{
+height:90px;
+background:linear-gradient(
+135deg,
+var(--indigo),
+var(--blue)
+);
+}
+
+
+/* SECTION TITLE */
+
+.section-title{
+background:var(--indigo);
+color:white;
+text-align:center;
+padding:15px;
+font-size:28px;
+border-radius:15px;
+font-style:italic;
+}
+
+.section-title.big{
+padding:20px;
+font-size:40px;
+}
+
+
+/* TEXT BOX */
+
+.text-box{
+background:rgba(255,255,255,0.45);
+border-radius:20px;
+padding:18px 20px;
+line-height:1.6;
+box-shadow:0 6px 18px rgba(104,126,255,0.25);
+backdrop-filter:blur(8px);
+color:#5755FE;
+}
+
+.text-box.large{
+padding:30px 35px;
+font-size:16px;
+line-height:1.8;
+}
+
+
+/* PURPOSE IMAGE */
+
+.big-image{
+background:url(
+https://i.pinimg.com/736x/34/51/04/345104253ed946c928bd94630b5cd82a.jpg
+) center/cover;
+border-radius:20px;
+min-height:220px;
+}
+
+
+/* PURPOSE TITLE */
+
+.top-section-title{
+background:var(--indigo);
+color:white;
+text-align:center;
+padding:15px;
+font-size:28px;
+border-radius:15px;
+font-style:italic;
+grid-column:1 / -1;
+}
+
+
+/* TOOLS WRAPPER */
+
+.tools-wrapper{
+background:rgba(255,255,255,0.45);
+border-radius:28px;
+padding:35px;
+box-shadow:0 10px 30px rgba(104,126,255,0.18);
+border:1.5px solid rgba(104,126,255,0.2);
+backdrop-filter:blur(8px);
+}
+
+
+/* TOOL CARD BASE */
+
+.tool-card{
+background:rgba(255,255,255,0.4);
+border:1px solid rgba(104,126,255,0.2);
+border-radius:18px;
+padding:16px;
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+transition:.25s;
+}
+
+
+/* TOOL ICON */
+
+.tool-icon-wrap{
+width:80px;
+height:80px;
+border-radius:16px;
+overflow:hidden;
+}
+
+.tool-icon-wrap img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+
+/* TOOL TEXT */
+
+.tool-name{
+font-size:13px;
+font-weight:600;
+color:#5755FE;
+}
+
+.tool-badge{
+background:rgba(104,126,255,0.2);
+color:var(--indigo);
+padding:4px 10px;
+border-radius:20px;
+font-size:11px;
+}
+
+
+/* OBSERVATION TITLE */
+
+.obsv-title{
+background:var(--indigo);
+color:white;
+text-align:center;
+padding:15px 40px;
+font-size:28px;
+border-radius:15px;
+font-style:italic;
+}
+
+/* GRID STRUCTURE SAMA SEPERTI KODE PERTAMA */
+
+.container{
+display:grid;
+grid-template-columns:1fr;
+grid-template-rows:90px 400px 1fr 80px;
+min-height:100vh;
+}
+
+
+/* HERO HEIGHT DISAMAKAN */
+
+.hero{
+height:400px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+color:white;
+background-image:url(
+https://i.pinimg.com/736x/5b/3a/bb/5b3abb4415c42573aa8a5f8a20d4d02d.jpg
+);
+background-size:90%;
+background-position:center;
+position:relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(104,126,255,0.25) 0%, rgba(128,179,255,0.15) 100%);
+}
+
+
+/* MAIN PADDING SAMA */
+
+.main{
+padding:40px;
+background:linear-gradient(
+160deg,
+var(--mint),
+var(--sky),
+var(--blue)
+);
+}
+
+
+/* TOP SECTION GRID SAMA */
+
+.top-section{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+grid-template-rows:auto 1fr;
+gap:25px;
+}
+
+
+.right-text{
+display:grid;
+grid-template-rows:1fr 1fr;
+gap:20px;
+align-items:center;
+justify-content:center;
+}
+
+/* TOOLS SECTION LAYOUT SAMA */
+
+.tools-layout{
+display:grid;
+grid-template-columns:1fr 1.8fr;
+gap:30px;
+align-items:start;
+}
+
+
+.tools-photo{
+border-radius:20px;
+overflow:hidden;
+position:relative;;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.tools-photo img{
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+
+/* TOOLS GRID */
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+
+
+/* TOOL CARD HOVER SAMA SEPERTI KODE PERTAMA */
+
+.tool-card:hover{
+transform:translateY(-5px) scale(1.5);
+box-shadow:0 12px 28px rgba(104,126,255,0.38);
+}
+
+
+/* EV SECTION SAMA */
+
+.EV-section{
+background:rgba(255,255,255,0.45);
+border-radius:25px;
+padding:25px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+backdrop-filter:blur(8px);
+}
+
+
+.EV-box{
+background:white;
+border-radius:18px;
+padding:20px 24px;
+line-height:1.6;
+font-size:15px;
+color:#5755FE;
+}
+
+
+/* STEPS SECTION SAMA */
+
+.steps-section{
+background:rgba(255,255,255,0.45);
+border-radius:25px;
+padding:25px;
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:20px;
+backdrop-filter:blur(8px);
+}
+
+
+.steps-section.six{
+grid-template-columns:repeat(3,1fr);
+}
+
+
+.step-item{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:10px;
+}
+
+
+.step-img{
+width:100%;
+height:130px;
+background-color:#b7e3f5;
+border-radius:18px;
+background-size:contain;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+
+.steps-section.six .step-img{
+height:150px;
+}
+
+
+.step-item p{
+text-align:center;
+font-size:14px;
+font-weight:600;
+color:#5755FE;
+}
+
+
+/* OBSERVATION GRID SAMA */
+
+.obsv-section{
+display:grid;
+gap:15px;
+}
+
+
+.obsv-images{
+display:grid;
+grid-template-columns:1fr 1fr 1fr 4.4fr;
+gap:20px;
+align-items:center;
+}
+
+
+.obsv-images.three{
+grid-template-columns:1fr 1fr 4.4fr;
+}
+
+
+.obsv-img{
+background-color:#b7e3f5;
+border-radius:18px;
+height:200px;
+background-size:cover;
+background-position:top;
+}
+
+
+/* DATA ANALYSIS */
+
+.DA-section{
+background:rgba(255,255,255,0.45);
+border-radius:25px;
+padding:25px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+backdrop-filter:blur(8px);
+}
+
+
+.DA-box{
+background:white;
+border-radius:18px;
+padding:20px 24px;
+line-height:1.6;
+font-size:15px;
+color:#5755FE;
+}
+
+/* FOOTER */
+
+.footer{
+
+background:linear-gradient(
+135deg,
+var(--indigo),
+var(--blue),
+var(--sky)
+);
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px){
+
+.top-section{
+
+grid-template-columns:1fr;
+}
+
+.tools-layout{
+
+grid-template-columns:1fr;
+}
+
+.tools-grid{
+
+grid-template-columns:repeat(2,1fr);
+}
+
+.EV-section{
+
+grid-template-columns:1fr;
+}
+
+.steps-section{
+
+grid-template-columns:repeat(2,1fr);
+}
+
+.steps-section.six{
+
+grid-template-columns:repeat(2,1fr);
+}
+
+.DA-section{
+
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="menu-bar">
+
+<img src="https://talentaschool.sch.id/BO/asset/upload/profile_why/file_1735796590.png" height="35px">
+
+<a href="index.html" class="menu-btn">Home</a>
+
+<a href="material.html" class="menu-btn">Material</a>
+
+<a href="report.html" class="menu-btn">Report</a>
+
+<a href="documentation.html" class="menu-btn">Documentation</a>
+
+</div>
+
+</div>
+
+<div class="hero"></div>
+
+<div class="main">
+
+    <div class="layout">
+
+      <!-- PURPOSE -->
+      <div class="top-section">
+        <div class="top-section-title">Purpose</div>
+        <div class="big-image"></div>
+        <div class="right-text">
+          <div class="text-box">
+            <p>1. Make a magnet using the electromagnet principle using direct current (DC).</p>
+            <p>2. Explain the effect of the number of turns of wire on the strength of a magnet.</p>
+          </div>
+          <div class="text-box">
+            <p>3. Explain the effect of the number of batteries on the strength of a magnet.</p>
+            <p>4. Draw conclusions about the relationship between electric current and magnetism.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS & INGREDIENTS TITLE -->
+      <div class="section-title">Tools and Ingredients</div>
+
+      <!-- NEW TOOLS SECTION -->
+      <div class="tools-wrapper">
+        <div class="tools-layout">
+
+          <!-- Left: big photo -->
+          <div class="tools-photo">
+            <img src="https://i.pinimg.com/736x/bc/51/5d/bc515dafeb4b40ed5288973fe5aa1812.jpg" alt="Tools photo">
+          </div>
+
+          <!-- Right: cards grid -->
+          <div class="tools-grid">
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/1d/e0/e6/1de0e6d56ffe7c92dcb08f65f578ea41.jpg" alt="Scissor">
+              </div>
+              <div class="tool-name">Scissor</div>
+              <span class="tool-badge">Tool</span>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/6c/37/8c/6c378c788a1635b59bd8c50288d768ea.jpg" alt="Paper Clips">
+              </div>
+              <div class="tool-name">Paper Clips</div>
+              <span class="tool-badge">Material</span>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/a9/25/bb/a925bb33d8a9135748ec6b9dd8b43316.jpg" alt="Iron Nails">
+              </div>
+              <div class="tool-name">Iron Nails</div>
+              <span class="tool-badge">Material</span>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/f4/08/ca/f408caa598ff028f4d64c08502a387cf.jpg" alt="Steel Nails">
+              </div>
+              <div class="tool-name">Steel Nails</div>
+              <span class="tool-badge">Material</span>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/4d/2b/c5/4d2bc501cf1902ecb1df007bdf311a24.jpg" alt="ABC Batteries">
+              </div>
+              <div class="tool-name">ABC Batteries</div>
+              <span class="tool-badge">Power</span>
+            </div>
+
+            <div class="tool-card">
+              <div class="tool-icon-wrap">
+                <img src="https://i.pinimg.com/736x/1f/98/cb/1f98cb506287578c1f6959175f4b4b36.jpg" alt="Black Ductape">
+              </div>
+              <div class="tool-name">Black Ductape</div>
+              <span class="tool-badge">Tool</span>
+            </div>
+
+            <div class="tool-card" style="grid-column: 1 / -1; max-width: 200px; margin: 0 auto; width: 100%;">
+              <div class="tool-icon-wrap" style="width: 90px; height: 90px;">
+                <img src="https://i.pinimg.com/736x/38/04/04/380404ee0e8e7ad39a66f232816db6d7.jpg" alt="Copper Wire">
+              </div>
+              <div class="tool-name">Copper Wire</div>
+              <span class="tool-badge">Material</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPERIMENTAL VARIABLES -->
+      <div class="section-title">Experimental Variables</div>
+
+      <div class="EV-section">
+        <div class="EV-box">
+          <strong>1. Independent Variables:</strong>
+          <ul>
+            <li>Number of coil turns</li>
+            <li>Core material (iron nail, steel nail, or other iron cores)</li>
+            <li>Number of batteries used</li>
+          </ul>
+        </div>
+        <div class="EV-box">
+          <strong>2. Dependent Variable:</strong>
+          <ul>
+            <li>Magnetic strength (indicated by the number of metal objects that can be attracted)</li>
+          </ul>
+        </div>
+        <div class="EV-box">
+          <strong>3. Control Variables:</strong>
+          <ul>
+            <li>Type of iron core</li>
+            <li>Type of wire</li>
+            <li>Size of the iron core</li>
+            <li>Type of battery</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-title">Steps</div>
+
+      <div class="section-title">Experiment 1: Effect of Number of Coil Turns</div>
+
+      <div class="steps-section">
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/c7/e4/58/c7e4586933ee861a5e1f0ebb99d2784f.jpg'); background-size: cover;"></div>
+          <p>1. Wind the copper wire tightly around the iron nail for 20 turns</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/62/4a/49/624a49dbbfae5481fd602a99647d7911.jpg'); background-size: cover;"></div>
+          <p>2. Connect the ends of the wire to one DC battery</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/96/75/20/9675202cae9d006223ceeb07ffa81a43.jpg'); background-size: cover;"></div>
+          <p>3. Bring the nail close to the paper clips and count how many clips are attracted</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/fb/dd/b0/fbddb03dcaad79a9fa45331953d9c3fc.jpg'); background-size: cover;"></div>
+          <p>4. Record the observation results in the table</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/16/f5/41/16f541dd9075095a86843bbe21497d61.jpg'); background-size: cover;"></div>
+          <p>5. Repeat steps 1–4 using 40 and 60 coil turns</p>
+        </div>
+      </div>
+
+      <div class="section-title">Experiment 2: Effect of Core Material</div>
+
+      <div class="steps-section six">
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/ac/90/a8/ac90a8a30f14e7fa704e2d15054a1b05.jpg'); background-size: cover; background-position: center;"></div>
+          <p>1. Use the same number of coil turns (for example, 40 turns)</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/48/b1/f1/48b1f1c1bd9e45a54b6aa5d5b77df69e.jpg'); background-size: cover; background-position: center;"></div>
+          <p>2. Prepare several core materials: a. Iron nail b. Steel nail</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/b5/b8/c5/b5b8c59568827354f1b4e9adb953560c.jpg'); background-size: cover; background-position: center;"></div>
+          <p>3. Wind the wire with the same number of turns on each core material</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/ef/2a/85/ef2a853b558944b879332ff0d5b73d41.jpg'); background-size: cover; background-position: center;"></div>
+          <p>4. Connect the electromagnet to one DC battery</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/80/90/36/809036c68e76d67dec2be4ac3f8527c2.jpg'); background-size: cover; background-position: center;"></div>
+          <p>5. Bring it close to the paper clips and count how many clips are attracted</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/fb/dd/b0/fbddb03dcaad79a9fa45331953d9c3fc.jpg'); background-size: cover; background-position: center;"></div>
+          <p>6. Record the observation results</p>
+        </div>
+      </div>
+
+      <div class="section-title">Experiment 3: Effect of Number of Batteries</div>
+
+      <div class="steps-section">
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/ac/90/a8/ac90a8a30f14e7fa704e2d15054a1b05.jpg'); background-size: cover;"></div>
+          <p>1. Use the same number of coil turns and the same type of coil</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/ef/2a/85/ef2a853b558944b879332ff0d5b73d41.jpg'); background-size: cover;"></div>
+          <p>2. Connect the electromagnet to 1 battery</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/24/21/ef/2421efa9304c8093ea575bf1365f80c3.jpg'); background-size: cover;"></div>
+          <p>3. Count the number of paper clips that can be attracted</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/5e/4a/a1/5e4aa16517f03a18f5dc7c0e01150e55.jpg'); background-size: cover;"></div>
+          <p>4. Repeat the experiment using 2 batteries</p>
+        </div>
+        <div class="step-item">
+          <div class="step-img" style="background-image:url('https://i.pinimg.com/736x/fb/dd/b0/fbddb03dcaad79a9fa45331953d9c3fc.jpg'); background-size: cover;"></div>
+          <p>5. Record the observation results in the table</p>
+        </div>
+      </div>
+
+      <!-- OBSERVATION RESULTS -->
+      <div class="section-title big">Observation Results Table</div>
+
+      <div class="obsv-section">
+        <div class="obsv-title">Effect of Number of Coil Turns</div>
+        <div class="obsv-images">
+          <div class="obsv-img" style="background-image:url('https://i.pinimg.com/736x/4e/24/22/4e2422c2f1261761b847119ac8dd05a7.jpg'); background-size: cover;"></div>
+          <div class="obsv-img" style="background-image:url('https://i.pinimg.com/736x/cd/44/ee/cd44eeaf705cc8da55bd2276a005148d.jpg'); background-size: cover;"></div>
+          <div class="obsv-img" style="background-image:url('https://i.pinimg.com/736x/87/e1/b0/87e1b0563214b4d46bc5531cd4af8cb0.jpg'); background-size: cover;"></div>
+          <div class="obsv-img" style="background-image:url('https://i.ibb.co.com/tw12jvxz/Screenshot-2026-02-27-205212.png'); background-size: 1000px;"></div>
+        </div>
+      </div>
+
+      <div class="obsv-section">
+        <div class="obsv-title">Effect of Core Material</div>
+        <div class="obsv-images three">
+          <div class="obsv-img" style="background-image: url('https://i.pinimg.com/736x/cd/44/ee/cd44eeaf705cc8da55bd2276a005148d.jpg');"></div>
+          <div class="obsv-img" style="background-image: url('https://i.pinimg.com/736x/fb/c7/31/fbc7318a2d90e5207c33dd5fe1dba700.jpg');"></div>
+          <div class="obsv-img" style="height: 220px; background-image: url('https://i.ibb.co.com/x814HtSQ/Screenshot-2026-02-27-212717.png'); background-size: 1150px;"></div>
+        </div>
+      </div>
+
+      <div class="obsv-section">
+        <div class="obsv-title">Effect of Number of Batteries</div>
+        <div class="obsv-images three">
+          <div class="obsv-img" style="background-image: url('https://i.pinimg.com/736x/47/b6/43/47b643b67728cd7945b13a0bf376b534.jpg');"></div>
+          <div class="obsv-img" style="background-image: url('https://i.pinimg.com/736x/89/5f/79/895f79cfc0f6b19a1a2e63aa2d32d36e.jpg');"></div>
+          <div class="obsv-img" style="height: 220px; background-image: url('https://i.ibb.co.com/1JjtN2C0/Screenshot-2026-02-27-213205.png'); background-size: 1000px;"></div>
+        </div>
+      </div>
+
+      <!-- DATA ANALYSIS -->
+      <div class="section-title">Data Analysis</div>
+
+      <div class="DA-section">
+        <div class="DA-box">
+          <strong>1. Results of the experiment on the variation of the number of coil turns:</strong>
+          <p>Based on the experimental results, as the number of coil turns increases (20, 40, and 60 turns), the number of paper clips attracted also increases. This shows that the number of coil turns is directly proportional to the strength of the electromagnet.</p>
+        </div>
+        <div class="DA-box">
+          <strong>2. Results of the experiment on the variation of the number of batteries:</strong>
+          <p>The experimental results show that when the number of batteries is increased from 1 to 2, the number of paper clips attracted also increases (from 5 to 8). This proves that the greater the electric current, the stronger the electromagnet produced.</p>
+        </div>
+        <div class="DA-box">
+          <strong>3. Relationship between the number of coil turns, number of batteries, and magnetic strength:</strong>
+          <p>The strength of the electromagnet is influenced by the number of coil turns and the magnitude of the electric current (number of batteries). The more turns and the greater the current flowing, the stronger the magnetic field produced.</p>
+        </div>
+      </div>
+
+      <!-- CONCLUSION -->
+      <div class="section-title">Conclusion</div>
+
+      <div class="text-box large">
+        <p>Based on the results of the experiment, it can be concluded that the strength of the electromagnet is influenced by the number of coil turns, the core material, and the number of batteries used. The greater the number of turns and the larger the electric current supplied, the stronger the electromagnet produced, resulting in more paper clips being attracted. In addition, the iron core produces a stronger electromagnet than steel, as indicated by the greater number of paper clips attracted.</p>
+      </div>
+
+      <!-- SAFETY PRECAUTION -->
+      <div class="section-title">Safety Precaution</div>
+
+      <div class="text-box large">
+        <p>1. Do not connect the wire to the battery for too long to prevent overheating.</p>
+        <p>2. Make sure your hands are dry when conducting the experiment.</p>
+        <p>3. Use the battery according to the teacher's instructions.</p>
+        <p>4. Put away the equipment and materials after the experiment is finished.</p>
+      </div>
+
+    </div>
+
+
+
+</div>
+
+<div class="footer">
+
+Made by : Group 4 9E
+
+</div>
+
+</div>
+
+</body>
+</html>
+

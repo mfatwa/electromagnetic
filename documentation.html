@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Page</title>
+
+<style>
+
+/* ================= GLOBAL RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+
+/* ================= COLOR PALETTE ================= */
+
+:root {
+    --mint:#B6FFFA;
+    --sky:#98E4FF;
+    --blue:#80B3FF;
+    --indigo:#687EFF;
+    --accent:#5755FE;
+    --glass:rgba(255,255,255,0.45);
+}
+
+
+/* ================= MAIN GRID LAYOUT ================= */
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 90px 400px 1fr 80px;
+    min-height: 100vh;
+}
+
+
+/* ================= NAVIGATION BAR ================= */
+
+.menu-bar {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 12px 28px;
+
+    background-image:
+    linear-gradient(
+        135deg,
+        rgba(104,126,255,0.55),
+        rgba(128,179,255,0.45),
+        rgba(182,255,250,0.35)
+    ),
+    url("https://i.pinimg.com/736x/50/7a/e8/507ae8d7968101f57b3af2fedc76e265.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(104,126,255,0.35);
+
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 75%;
+    max-width: 1200px;
+
+    z-index: 10;
+}
+
+
+.menu-btn {
+    text-decoration: none;
+    font-weight: 600;
+    color: white;
+
+    padding: 8px 14px;
+    border-radius: 12px;
+
+    transition: 0.25s ease;
+    position: relative;
+}
+
+
+.menu-btn:hover {
+    color: var(--mint);
+    background: rgba(255,255,255,0.15);
+}
+
+
+.menu-btn::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+
+    width: 0%;
+    height: 2px;
+
+    background: white;
+    transition: 0.25s ease;
+}
+
+
+.menu-btn:hover::after {
+    width: 100%;
+}
+
+
+/* ================= HEADER AREA ================= */
+
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--indigo),
+        var(--blue)
+    );
+}
+
+
+/* ================= HERO SECTION ================= */
+
+.hero {
+    background-image: url('https://i.pinimg.com/736x/5b/3a/bb/5b3abb4415c42573aa8a5f8a20d4d02d.jpg');
+    background-size: 90%;
+    background-position: center;
+    position: relative;
+}
+
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(104,126,255,0.25),
+        rgba(128,179,255,0.15)
+    );
+}
+
+
+/* ================= MAIN CONTENT AREA ================= */
+
+.main {
+    padding: 40px;
+
+    background: linear-gradient(
+        160deg,
+        var(--mint),
+        var(--sky),
+        var(--blue)
+    );
+
+    display: grid;
+    gap: 30px;
+}
+
+
+/* ================= SECTION TITLE ================= */
+
+.section-title {
+    font-size: 28px;
+    color: white;
+    font-style: italic;
+
+    font-family: 'Playfair Display', serif;
+
+    background: var(--indigo);
+
+    padding: 14px 30px;
+    border-radius: 14px;
+
+    text-align: center;
+}
+
+
+/* ================= VIDEO CONTAINER ================= */
+
+.video-container {
+    width: 100%;
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow: 0 12px 40px rgba(104,126,255,0.35);
+
+    background: var(--glass);
+
+    aspect-ratio: 16/9;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    backdrop-filter: blur(6px);
+}
+
+
+.video-container iframe,
+.video-container video {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+
+/* ================= IMAGE GRID ================= */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+
+/* ================= IMAGE CARD ================= */
+
+.img-card {
+    border-radius: 18px;
+    overflow: hidden;
+
+    background: var(--glass);
+
+    box-shadow: 0 6px 20px rgba(104,126,255,0.25);
+
+    aspect-ratio: 4/3;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2.5px dashed var(--indigo);
+
+    backdrop-filter: blur(6px);
+}
+
+
+.img-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 14px 35px rgba(104,126,255,0.35);
+}
+
+
+.img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background: linear-gradient(
+        135deg,
+        var(--indigo),
+        var(--blue),
+        var(--sky)
+    );
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-weight: 500;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width: 900px) {
+
+.image-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="menu-bar">
+            <img src="https://talentaschool.sch.id/BO/asset/upload/profile_why/file_1735796590.png" height="35px">
+            <a href="index.html" class="menu-btn">Home</a>
+            <a href="material.html" class="menu-btn">Material</a>
+            <a href="report.html" class="menu-btn">Report</a>
+            <a href="documentation.html" class="menu-btn">Documentation</a>
+        </div>
+    </div>
+
+    <div class="hero"></div>
+
+    <div class="main">
+
+        <h2 class="section-title">Documentation</h2>
+
+        <!-- VIDEO -->
+        <div class="video-container">
+           <video width="240" height="240" controls>
+               <source src="VideoUprakIPAINFING.mp4" type="video/mp4">
+           </video>
+       </div>
+        <!-- 8 IMAGE GRID -->
+        <div class="image-grid">
+            <!-- Ganti <span> dengan <img src="URL_FOTO"> -->
+            <div class="img-card"><img src="https://i.pinimg.com/736x/34/51/04/345104253ed946c928bd94630b5cd82a.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/f9/d5/51/f9d551cbdab211c6b195b5fe22d3c204.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/fb/28/7c/fb287c3562e6e1630565a429e6f4dbb6.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/c1/be/ff/c1beff393f27e46b1dbd4fe4fa4b7d34.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/92/0b/3d/920b3d6592bdf2331fb1b87dedf2c32c.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/24/21/ef/2421efa9304c8093ea575bf1365f80c3.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/65/3c/9c/653c9c5d50d08082576e939facf3621e.jpg"></div>
+            <div class="img-card"><img src="https://i.pinimg.com/736x/ee/64/2b/ee642b4d6365f1fdc17a464a7e64bd0c.jpg"></div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <b>Made by : Group 4 9E</b>
+    </div>
+
+</div>
+
+</body>
+</html>

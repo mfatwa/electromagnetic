@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Layout Basic</title>
+
+<style>
+
+/* ==== CSS VARIABLES ==== */
+:root {
+    --mint:   #B6FFFA;
+    --sky:    #98E4FF;
+    --blue:   #80B3FF;
+    --indigo: #687EFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 90px 400px 1fr 80px;
+    min-height: 100vh;
+}
+
+/* ===== MENU BAR ===== */
+.menu-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    padding: 12px 28px;
+    background-image:
+        linear-gradient(135deg,
+            rgba(104,126,255,0.55) 0%,
+            rgba(128,179,255,0.45) 50%,
+            rgba(182,255,250,0.35) 100%),
+        url("https://i.pinimg.com/736x/50/7a/e8/507ae8d7968101f57b3af2fedc76e265.jpg");
+    background-size: cover;
+    background-position: center;
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(104,126,255,0.35);
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 75%;
+    max-width: 1200px;
+    z-index: 10;
+}
+
+.menu-btn {
+    text-decoration: none;
+    font-weight: 600;
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: color 0.25s ease, background 0.25s ease;
+}
+
+.menu-btn:hover {
+    color: var(--mint);
+    background: rgba(255,255,255,0.15);
+}
+
+.menu-btn::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 0;
+    background: var(--mint);
+    transition: width 0.25s ease;
+    margin-top: 4px;
+}
+
+.menu-btn:hover::after { width: 100%; }
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, var(--indigo), var(--blue));
+}
+
+/* ===== HERO ===== */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+    background-image: url('https://i.pinimg.com/736x/5b/3a/bb/5b3abb4415c42573aa8a5f8a20d4d02d.jpg');
+    background-size: 90%;
+    background-position: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(104,126,255,0.25) 0%, rgba(128,179,255,0.15) 100%);
+}
+
+/* ===== MAIN ===== */
+.main {
+    padding: 40px;
+    background: linear-gradient(160deg, var(--mint) 0%, var(--sky) 50%, var(--blue) 100%);
+    display: grid;
+    gap: 30px;
+}
+
+/* ===== KEY CONCEPT ===== */
+.materi-detail {
+    background: rgba(255,255,255,0.35);
+    padding: 25px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(104,126,255,0.18);
+    border: 1.5px solid rgba(104,126,255,0.2);
+    backdrop-filter: blur(8px);
+}
+
+.materi-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.materi-row img {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(104,126,255,0.25);
+    border: 2.5px solid var(--blue);
+    display: block;
+}
+
+.materi-text {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 4px 12px rgba(104,126,255,0.12);
+    border: 1.5px solid rgba(128,179,255,0.3);
+}
+
+.materi-text h1 {
+    color: var(--indigo);
+    font-size: 26px;
+}
+
+.materi-text p {
+    line-height: 1.7;
+    color: #333;
+    font-size: 15px;
+}
+
+/* ===== EXPLANATION SECTION ===== */
+.explanation-section {
+    background: rgba(255,255,255,0.35);
+    border-radius: 25px;
+    padding: 30px;
+    display: grid;
+    gap: 20px;
+    box-shadow: 0 10px 30px rgba(128,179,255,0.2);
+    border: 1.5px solid rgba(128,179,255,0.3);
+    backdrop-filter: blur(8px);
+}
+
+.explanation-title {
+    color: white;
+    font-size: 28px;
+    font-style: italic;
+    text-align: center;
+    background: linear-gradient(135deg, var(--indigo), var(--blue));
+    padding: 14px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px rgba(104,126,255,0.3);
+}
+
+.explanation-box {
+    background: rgba(255,255,255,0.88);
+    border-radius: 18px;
+    padding: 25px 28px;
+    line-height: 1.7;
+    font-size: 15px;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(104,126,255,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1.5px solid rgba(152,228,255,0.4);
+}
+
+.explanation-box strong {
+    font-size: 16px;
+    color: var(--indigo);
+}
+
+@media(max-width: 800px) {
+    .materi-row {
+        grid-template-columns: 1fr;
+    }
+    .materi-row img {
+        min-height: 220px;
+        height: 220px;
+    }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: linear-gradient(135deg, var(--indigo) 0%, var(--blue) 60%, var(--sky) 100%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    box-shadow: 0 -4px 18px rgba(104,126,255,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="menu-bar">
+            <img src="https://talentaschool.sch.id/BO/asset/upload/profile_why/file_1735796590.png" height="35px">
+            <a href="index.html" class="menu-btn">Home</a>
+            <a href="material.html" class="menu-btn">Material</a>
+            <a href="report.html" class="menu-btn">Report</a>
+            <a href="documentation.html" class="menu-btn">Documentation</a>
+        </div>
+    </div>
+
+    <div class="hero"></div>
+
+    <div class="main">
+
+        <!-- KEY CONCEPT -->
+        <div class="materi-detail">
+            <div class="materi-row">
+                <img src="https://i.pinimg.com/736x/dc/b8/77/dcb877c0c7615263a5432c953774a225.jpg" alt="Key Concept">
+                <div class="materi-text">
+                    <h1>Key Concept</h1>
+                    <p>
+                        Electromagnetic DC occurs when direct current (DC) flows through a wire or coil and produces a steady magnetic field. This principle is widely used in devices such as electric bells, DC motors, and speakers.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPLANATION -->
+        <div class="explanation-section">
+            <div class="explanation-title">Explanation</div>
+
+            <div class="explanation-box">
+                <p>An electromagnet is a temporary magnet produced when direct current (DC) flows through a coil of wire wrapped around an iron core. In this study, electromagnetic DC is defined as the formation of a magnetic field caused by direct current (DC) flowing through a conductor such as a wire or coil. DC flows in one constant direction and produces a stable magnetic field as long as the current flows. Electromagnetic DC can occur if there is direct current, a conductor, and a DC power source such as a battery. These conditions show that electric current is essential in producing an electromagnetic field.</p>
+
+                <p>Furthermore, electromagnetic DC has several characteristics and influencing factors. It produces a steady magnetic field, depends on direct current, disappears when the current stops, and its strength can be controlled. The strength of the electromagnet is affected by the amount of electric current, the number of coil turns, the type of core, and the tightness of the coil. Soft iron cores are better because they increase magnetic strength more effectively. These factors determine the performance of a DC electromagnet in practical applications.</p>
+
+                <p>In this experiment, an electromagnet was constructed using insulated copper wire wound tightly around an iron nail and powered by DC batteries. The strength of the electromagnet was measured by counting the number of paper clips attracted to the nail. The results showed that increasing the number of coil turns from 20 to 60 increased the magnetic strength. This indicates that the number of coil turns is directly proportional to the strength of the electromagnet.</p>
+
+                <p>Furthermore, the experiment showed that increasing the number of batteries increased the electric current flowing through the coil. As a result, the electromagnet became stronger and was able to attract more paper clips. The type of core material also affected the magnetic strength. The iron core generally produced a stronger magnetic effect than the steel core. These findings confirm that the performance of a DC electromagnet depends on several controllable factors.</p>
+
+                <p>Electromagnets are widely used in daily life. In an electric bell, the electromagnet pulls the striker when DC current flows, causing the bell to ring. In speakers or earphones, the electromagnet converts electrical signals into sound vibrations. In DC motors, the electromagnet converts electrical energy into rotational motion. These applications show the importance of DC electromagnets in modern technology.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer"><b>Made by : Group 4 9E</b></div>
+
+</div>
+
+</body>
+</html>
